@@ -60,7 +60,16 @@ function MessageBubble({ message }: { message: Message }) {
               <p>Confidence: {(message.metadata.confidence * 100).toFixed(0)}%</p>
             )}
             {message.metadata.sources && message.metadata.sources.length > 0 && (
-              <p>Sources: {message.metadata.sources.join(', ')}</p>
+              <div>
+                <p className="font-medium mb-1">Sources:</p>
+                <ul className="list-disc list-inside space-y-0.5">
+                  {message.metadata.sources.map((source, idx) => (
+                    <li key={idx} className="text-gray-400">
+                      {source.replace(/[\[\]"]/g, '').trim()}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
         )}
